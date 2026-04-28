@@ -3,6 +3,7 @@ import pandas as pd
 import numpy as np
 import plotly.express as px
 import plotly.graph_objects as go
+import pathlib
 from datetime import datetime
 import warnings
 warnings.filterwarnings("ignore")
@@ -175,7 +176,10 @@ def kpi_html(col, label, value, delta=""):
 # MUAT DATA
 @st.cache_data
 def load_data():
-    return pd.read_csv("main_data.csv")
+    # Ambil direktori tempat dashboard.py berada
+    current_dir = pathlib.Path(__file__).parent
+    csv_path = current_dir / "main_data.csv"   # asumsikan CSV satu folder dengan script
+    return pd.read_csv(csv_path)
 
 df    = load_data()
 TOTAL = len(df)
